@@ -4,20 +4,64 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"
+        android:icon="@drawable/ic_launcher_blue"
+        android:roundIcon="@drawable/ic_launcher_blue"
         android:label="DNS Manager"
-        android:theme="@style/Theme.MaterialComponents.DayNight.DarkActionBar">
-        
+        android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
+
+        <!-- Main Activity (Logic Handler) -->
         <activity
             android:name="com.example.DNSadvanced.MainActivity"
-            android:exported="true">
+            android:exported="true" />
+
+        <!-- Icon 1: Blue Shield (Default Enabled) -->
+        <activity-alias
+            android:name="com.example.DNSadvanced.IconBlue"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_blue"
+            android:roundIcon="@drawable/ic_launcher_blue"
+            android:label="DNS Manager"
+            android:targetActivity="com.example.DNSadvanced.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
+
+        <!-- Icon 2: Cyber Dark -->
+        <activity-alias
+            android:name="com.example.DNSadvanced.IconDark"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_dark"
+            android:roundIcon="@drawable/ic_launcher_dark"
+            android:label="DNS Manager"
+            android:targetActivity="com.example.DNSadvanced.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Icon 3: Emerald Green -->
+        <activity-alias
+            android:name="com.example.DNSadvanced.IconGreen"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_green"
+            android:roundIcon="@drawable/ic_launcher_green"
+            android:label="DNS Manager"
+            android:targetActivity="com.example.DNSadvanced.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
 
         <service
             android:name="com.example.DNSadvanced.LocalDnsVpnService"
