@@ -3,6 +3,7 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
     <application
         android:allowBackup="true"
@@ -10,7 +11,7 @@
         android:theme="@style/Theme.MaterialComponents.DayNight.DarkActionBar">
         
         <activity
-            android:name=".MainActivity"
+            android:name="com.example.DNSadvanced.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -19,12 +20,16 @@
         </activity>
 
         <service
-            android:name=".LocalDnsVpnService"
+            android:name="com.example.DNSadvanced.LocalDnsVpnService"
             android:permission="android.permission.BIND_VPN_SERVICE"
+            android:foregroundServiceType="specialUse"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.net.VpnService" />
             </intent-filter>
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Local DNS VPN Service" />
         </service>
     </application>
 
