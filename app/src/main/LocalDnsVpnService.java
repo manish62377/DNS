@@ -23,23 +23,34 @@ public class LocalDnsVpnService extends VpnService {
     }
 
     private void startVpn(ArrayList<String> dnsList) {
-        stopVpn();
+        if (vpnInterface != null) {
+            try {
+                vpnInterface.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            vpnInterface = null;
+        }
+
         try {
             Builder builder = new Builder();
             builder.setSession("LocalDNS");
             builder.addAddress("10.0.0.2", 32);
 
-            if (dnsList != null) {
+            if (dnsList != null && !dnsList.isEmpty()) {
                 for (String dns : dnsList) {
-                    builder.addDnsServer(dns);
+                    if (dns != null && !dns.trim().isEmpty()) {
+                        builder.addDnsServer(dns.trim());
+                        builder.addRoute(dns.trim(), 32);
+                    }
                 }
             } else {
                 builder.addDnsServer("1.1.1.1");
+                builder.addRoute("1.1.1.1", 32);
             }
-            builder.addRoute("0.0.0.0", 0);
 
             vpnInterface = builder.establish();
-            isRunning = true;
+            isRunning = (vpnInterface != null);
         } catch (Exception e) {
             e.printStackTrace();
             isRunning = false;
