@@ -11,14 +11,13 @@
         android:icon="@drawable/ic_launcher_blue"
         android:roundIcon="@drawable/ic_launcher_blue"
         android:label="DNS Manager"
-        android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
 
-        <!-- Main Activity (Logic Handler) -->
         <activity
             android:name="com.example.DNSadvanced.MainActivity"
             android:exported="true" />
 
-        <!-- Icon 1: Blue Shield (Default Enabled) -->
+        <!-- Icon 1: Blue Shield (Default) -->
         <activity-alias
             android:name="com.example.DNSadvanced.IconBlue"
             android:enabled="true"
