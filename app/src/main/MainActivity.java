@@ -1,6 +1,7 @@
 package com.example.DNSadvanced;
 
 import android.Manifest;
+import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ComponentName;
 import android.content.Intent;
@@ -21,14 +22,11 @@ import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.ActivityCompat;
-import androidx.core.content.ContextCompat;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import java.util.ArrayList;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends Activity {
 
     private static final int VPN_REQUEST_CODE = 100;
     private LinearLayout rootLayout, listContainer;
@@ -61,10 +59,9 @@ public class MainActivity extends AppCompatActivity {
             isDarkMode = prefs.getBoolean("dark_mode", true);
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
                         != PackageManager.PERMISSION_GRANTED) {
-                    ActivityCompat.requestPermissions(this,
-                            new String[]{Manifest.permission.POST_NOTIFICATIONS}, 101);
+                    requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 101);
                 }
             }
 
@@ -73,7 +70,7 @@ public class MainActivity extends AppCompatActivity {
             applyTheme();
         } catch (Exception e) {
             TextView errorView = new TextView(this);
-            errorView.setText("Startup Error: " + e.toString());
+            errorView.setText("Error: " + e.toString());
             errorView.setTextColor(Color.RED);
             errorView.setPadding(40, 40, 40, 40);
             setContentView(errorView);
@@ -83,12 +80,12 @@ public class MainActivity extends AppCompatActivity {
     private void buildUI() {
         rootLayout = new LinearLayout(this);
         rootLayout.setOrientation(LinearLayout.VERTICAL);
-        rootLayout.setPadding(32, 40, 32, 32);
+        rootLayout.setPadding(32, 48, 32, 32);
         rootLayout.setLayoutParams(new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
 
-        // Top Header Row (Title + Theme + Icon)
+        // Top Header Row
         LinearLayout topBar = new LinearLayout(this);
         topBar.setOrientation(LinearLayout.HORIZONTAL);
         topBar.setGravity(Gravity.CENTER_VERTICAL);
@@ -135,7 +132,7 @@ public class MainActivity extends AppCompatActivity {
 
         // Subtitle
         subtitleText = new TextView(this);
-        subtitleText.setText("DNS Profiles (Tap card to delete):");
+        subtitleText.setText("DNS Profiles (Tap name to delete):");
         subtitleText.setTextSize(15);
         subtitleText.setTypeface(null, Typeface.BOLD);
         subtitleText.setPadding(8, 32, 8, 16);
@@ -214,9 +211,7 @@ public class MainActivity extends AppCompatActivity {
 
         new AlertDialog.Builder(this)
                 .setTitle("Choose Home Screen Icon")
-                .setItems(icons, (dialog, which) -> {
-                    switchAppIcon(aliases[which], aliases);
-                })
+                .setItems(icons, (dialog, which) -> switchAppIcon(aliases[which], aliases))
                 .setNegativeButton("Cancel", null)
                 .show();
     }
@@ -233,7 +228,7 @@ public class MainActivity extends AppCompatActivity {
                         state,
                         PackageManager.DONT_KILL_APP);
             }
-            Toast.makeText(this, "App icon updated! It will appear on home screen shortly.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "App icon updated!", Toast.LENGTH_LONG).show();
         } catch (Exception e) {
             Toast.makeText(this, "Icon Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
